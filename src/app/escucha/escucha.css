@@ -1,0 +1,76 @@
+/* Everything is scoped to .escucha-root (or to a document that contains it)
+   so nothing leaks into the rest of the site. */
+
+html:has(.escucha-root),
+body:has(.escucha-root) {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #050506;
+}
+
+.escucha-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(120% 70% at 50% 48%, #34363d 0%, #17181d 55%, #050506 100%);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.escucha-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 900ms ease-out;
+}
+
+.escucha-root[data-canvas="on"] .escucha-canvas {
+  opacity: 1;
+}
+
+.escucha-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 168px;
+  height: 168px;
+  margin: -84px 0 0 -84px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: rgba(255, 246, 232, 0.86);
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.escucha-play:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 246, 232, 0.35);
+}
+
+/* The symbol is normally traced on the misted glass by the canvas. This one
+   only appears if the browser has no WebGL2. */
+.escucha-play svg {
+  display: none;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto;
+}
+
+.escucha-root[data-canvas="off"] .escucha-play svg {
+  display: block;
+}
+
+.escucha-root[data-playing="true"] .escucha-play {
+  visibility: hidden;
+  pointer-events: none;
+}
