@@ -74,3 +74,159 @@ body:has(.escucha-root) {
   visibility: hidden;
   pointer-events: none;
 }
+
+/* ---------- Locked: the same misted window, written on with a finger ---------- */
+
+.escucha-gate {
+  --ink: #1b1719;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* High enough to stay clear of the on-screen keyboard. */
+  padding: min(25vh, 210px) 24px 0;
+  font-family: var(--font-caveat), "Bradley Hand", cursive;
+  font-weight: 600;
+  color: var(--ink);
+  background:
+    radial-gradient(38% 24% at 88% 38%, rgba(232, 146, 84, 0.62) 0%, rgba(226, 140, 84, 0.24) 50%, transparent 100%),
+    radial-gradient(30% 46% at 86% 78%, rgba(200, 128, 80, 0.3) 0%, transparent 100%),
+    radial-gradient(95% 78% at 50% 44%, #857d7b 0%, #726b6a 38%, #45403f 74%, #131112 100%);
+}
+
+.escucha-countdown,
+.escucha-birthday {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 132px;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 700ms ease-out;
+}
+
+.escucha-gate[data-ready="true"] .escucha-countdown {
+  opacity: 1;
+}
+
+.escucha-days {
+  font-size: clamp(30px, 9vw, 42px);
+  line-height: 1;
+}
+
+.escucha-clock {
+  display: flex;
+  font-size: clamp(68px, 21vw, 104px);
+  line-height: 1;
+}
+
+/* Fixed cells, so the figures do not shuffle every second. */
+.escucha-clock span {
+  width: 0.46em;
+  text-align: center;
+}
+
+.escucha-clock span[data-colon="true"] {
+  width: 0.24em;
+}
+
+.escucha-gate .escucha-birthday {
+  font-family: inherit;
+  font-size: clamp(60px, 18.5vw, 100px);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: 0;
+  text-align: center;
+  max-width: 6.2em;
+  animation: escucha-write 2.2s 200ms cubic-bezier(0.4, 0.1, 0.3, 1) forwards;
+}
+
+@keyframes escucha-write {
+  from { opacity: 1; clip-path: inset(-20% 100% -20% -5%); }
+  to { opacity: 1; clip-path: inset(-20% -5% -20% -5%); }
+}
+
+.escucha-form {
+  display: flex;
+  align-items: center;
+  width: min(300px, 100%);
+  margin-top: 26px;
+  border-bottom: 2.5px solid var(--ink);
+  border-radius: 0 0 4px 3px;
+  animation: escucha-appear 900ms 1900ms ease-out backwards;
+}
+
+@keyframes escucha-appear {
+  from { opacity: 0; }
+}
+
+.escucha-form input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 25px;
+  caret-color: currentColor;
+  touch-action: manipulation;
+  /* Safari refuses to type into fields that inherit user-select: none. */
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.escucha-form input::placeholder {
+  color: var(--ink);
+  opacity: 0.62;
+}
+
+.escucha-form:focus-within {
+  border-color: #fff3e2;
+}
+
+.escucha-form button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-right: -8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.escucha-form button:disabled {
+  opacity: 0.4;
+}
+
+.escucha-form button:focus-visible {
+  outline: 2px solid #fff3e2;
+  outline-offset: -6px;
+}
+
+.escucha-form svg {
+  width: 30px;
+  height: 30px;
+}
+
+.escucha-form[data-failed="true"] {
+  animation: escucha-shake 420ms ease-in-out;
+}
+
+@keyframes escucha-shake {
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escucha-form,
+  .escucha-form[data-failed="true"] { animation: none; }
+  .escucha-gate .escucha-birthday { animation: none; opacity: 1; }
+}
